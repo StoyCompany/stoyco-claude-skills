@@ -33,20 +33,7 @@
       "Read(**/.env*)"
     ],
     "additionalDirectories": [
-      "/Users/juansebastianramirezarias/Documents/dvp",
-      "/Users/juansebastianramirezarias/Documents/dvp/stoyco/claude-aws-stoyco/.claude/skills/aws-costs/evals/aws-costs-workspace/iteration-1/default-account-analysis/with_skill/outputs/",
-      "/Users/juansebastianramirezarias/Documents/dvp/stoyco/claude-aws-stoyco/.claude/skills/aws-costs/evals/aws-costs-workspace/iteration-1/default-account-analysis/without_skill/outputs/",
-      "/Users/juansebastianramirezarias/Documents/dvp/stoyco/claude-aws-stoyco/.claude/skills/aws-costs/evals/aws-costs-workspace/iteration-1/specific-account-and-period/with_skill/outputs/",
-      "/Users/juansebastianramirezarias/Documents/dvp/stoyco/claude-aws-stoyco/.claude/skills/aws-costs/evals/aws-costs-workspace/iteration-1/specific-account-and-period/without_skill/outputs/",
-      "/Users/juansebastianramirezarias/Documents/dvp/stoyco/claude-aws-stoyco/.claude/skills/aws-costs/evals/aws-costs-workspace/iteration-1/deep-analysis-with-recommendations/without_skill/outputs",
-      "/Users/juansebastianramirezarias/Documents/dvp/stoyco/claude-aws-stoyco/.claude/skills/aws-costs/evals/aws-costs-workspace/iteration-1/default-account-analysis/with_skill/outputs",
-      "/Users/juansebastianramirezarias/.claude/skills/synced/code-review-multi/evals/code-review-multi-workspace/iteration-1/python-lambda-aws/with_skill/outputs",
-      "/Users/juansebastianramirezarias/Documents/dvp/stoyco/claude-aws-stoyco/.claude/skills/code-review-multi/evals/code-review-multi-workspace/iteration-1/angular-memory/without_skill",
-      "/Users/juansebastianramirezarias/Documents/dvp/stoyco/claude-aws-stoyco/.claude/skills/code-review-multi/evals/code-review-multi-workspace/iteration-1/python-lambda-aws/without_skill",
-      "/Users/juansebastianramirezarias/.claude/skills/synced/code-review-multi/evals/code-review-multi-workspace/iteration-1/dotnet-solid/without_skill",
-      "/Users/juansebastianramirezarias/.claude/skills/synced/code-review-multi/evals/code-review-multi-workspace/iteration-1/nodejs-security/with_skill",
-      "/Users/juansebastianramirezarias/.claude/skills/synced/code-review-multi/evals/code-review-multi-workspace/iteration-1/dotnet-solid/with_skill",
-      "/Users/juansebastianramirezarias/.claude/skills/synced/code-review-multi/evals/code-review-multi-workspace/iteration-1/nodejs-security/without_skill/outputs/"
+      "/Users/juansebastianramirezarias/Documents/dvp"
     ]
   }
 }
