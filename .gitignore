@@ -57,7 +57,11 @@ private/
 *.local.json
 settings.local.json
 
-# Test output (but keep test definitions)
-eval-results/*/with_skill/
-eval-results/*/without_skill/
+# Evaluation workspaces and outputs (keep test definitions only)
+eval-results/**/workspace/
+eval-results/**/*-workspace/
+eval-results/**/iteration-1/
 eval-results/**/outputs/
+eval-results/**/eval_metadata.json
+eval-results/**/timing.json
+eval-results/**/grading.json
