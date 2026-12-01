@@ -1,0 +1,119 @@
+{
+  "metadata": {
+    "created_at": "2026-12-01T09:51:36.297726",
+    "test_run_id": "code-review-multi-validation-001",
+    "total_tests": 8,
+    "total_with_skill": 4,
+    "total_without_skill": 4
+  },
+  "results": {
+    "nodejs-security": {
+      "name": "Node.js Security Review",
+      "comparison": {
+        "with_skill": {
+          "issues_identified": 14,
+          "lines_generated": 943,
+          "tokens_used": 36732,
+          "time_seconds": 445.5
+        },
+        "without_skill": {
+          "issues_identified": 24,
+          "lines_generated": 977,
+          "tokens_used": 54780,
+          "time_seconds": 764.7
+        },
+        "efficiency_metrics": {
+          "issue_reduction": "41.7%",
+          "token_efficiency": "67.1%",
+          "speed_ratio": "1.72x faster",
+          "quality_per_token": "0.38 issues/1K tokens"
+        }
+      },
+      "verdict": {
+        "skill_improvement": "POSITIVE",
+        "efficiency": "EXCELLENT"
+      }
+    },
+    "dotnet-solid": {
+      "name": ".NET SOLID Principles",
+      "comparison": {
+        "with_skill": {
+          "issues_identified": 21,
+          "lines_generated": 1157,
+          "tokens_used": 36879,
+          "time_seconds": 442.6
+        },
+        "without_skill": {
+          "issues_identified": 27,
+          "lines_generated": 1584,
+          "tokens_used": 48296,
+          "time_seconds": 707.0
+        },
+        "efficiency_metrics": {
+          "issue_reduction": "22.2%",
+          "token_efficiency": "76.4%",
+          "speed_ratio": "1.6x faster",
+          "quality_per_token": "0.57 issues/1K tokens"
+        }
+      },
+      "verdict": {
+        "skill_improvement": "POSITIVE",
+        "efficiency": "EXCELLENT"
+      }
+    },
+    "python-lambda-aws": {
+      "name": "Python Lambda + AWS",
+      "comparison": {
+        "with_skill": {
+          "issues_identified": 25,
+          "lines_generated": 1116,
+          "tokens_used": 34788,
+          "time_seconds": 388.0
+        },
+        "without_skill": {
+          "issues_identified": 20,
+          "lines_generated": 1468,
+          "tokens_used": 39416,
+          "time_seconds": 634.9
+        },
+        "efficiency_metrics": {
+          "issue_reduction": "-25.0%",
+          "token_efficiency": "88.3%",
+          "speed_ratio": "1.64x faster",
+          "quality_per_token": "0.72 issues/1K tokens"
+        }
+      },
+      "verdict": {
+        "skill_improvement": "NEEDS_REVIEW",
+        "efficiency": "EXCELLENT"
+      }
+    },
+    "angular-memory": {
+      "name": "Angular Memory Management",
+      "comparison": {
+        "with_skill": {
+          "issues_identified": 15,
+          "lines_generated": 687,
+          "tokens_used": 32830,
+          "time_seconds": 382.0
+        },
+        "without_skill": {
+          "issues_identified": 36,
+          "lines_generated": 29696,
+          "tokens_used": 37336,
+          "time_seconds": 633.4
+        },
+        "efficiency_metrics": {
+          "issue_reduction": "58.3%",
+          "token_efficiency": "87.9%",
+          "speed_ratio": "1.66x faster",
+          "quality_per_token": "0.46 issues/1K tokens"
+        }
+      },
+      "verdict": {
+        "skill_improvement": "POSITIVE",
+        "efficiency": "EXCELLENT"
+      }
+    }
+  }
+}

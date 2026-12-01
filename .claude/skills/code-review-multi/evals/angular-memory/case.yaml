@@ -1,0 +1,13 @@
+name: angular-memory
+description: |
+  Angular/TypeScript PR with potential memory leaks and performance issues.
+  Should detect: unsubscribed observables, change detection inefficiencies,
+  RxJS operator misuse, lifecycle issues, and suggest optimization patterns.
+expected_elements:
+  - Memory leak patterns identified
+  - Specific lines with unsubscribe issues
+  - Change detection strategy recommendations
+  - RxJS operator improvements
+  - Performance implications
+  - Bundle size concerns
+  - Severity levels assigned

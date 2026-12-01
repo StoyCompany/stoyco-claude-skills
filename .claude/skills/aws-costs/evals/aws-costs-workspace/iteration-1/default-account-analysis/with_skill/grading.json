@@ -1,0 +1,29 @@
+{
+  "expectations": [
+    {
+      "text": "Output includes a cost breakdown by service with percentages",
+      "passed": true,
+      "evidence": "Output shows 'TOP SERVICES BY COST' section with service names, amounts, and percentages (18.9%, 12.5%, etc.)"
+    },
+    {
+      "text": "Output shows regional cost distribution",
+      "passed": true,
+      "evidence": "Output includes 'COST BY REGION (Top 5)' section showing us-east-1 (74.6%), NoRegion (12.5%), global (6.7%), etc."
+    },
+    {
+      "text": "Output includes daily cost trend (avg/min/max)",
+      "passed": true,
+      "evidence": "Output shows 'DAILY COST TREND' with Average ($393.58/day), Minimum ($271.43), Maximum ($2175.84)"
+    },
+    {
+      "text": "Output has a key findings section",
+      "passed": true,
+      "evidence": "Output includes 'KEY FINDINGS' section highlighting highest cost service, cost spike (452.8%), primary region, and service/region spread"
+    },
+    {
+      "text": "Format is clear and well-organized (table or markdown)",
+      "passed": true,
+      "evidence": "Output uses clear table formatting with dashes, aligned columns, and logical section breaks"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "expectations": [
+    {
+      "text": "Output respects the 90-day time period",
+      "passed": true,
+      "evidence": "Analysis explicitly covers September 1 - November 30, 2026 (90 days) with monthly breakdowns"
+    },
+    {
+      "text": "Output shows cost breakdown by service over 90 days",
+      "passed": true,
+      "evidence": "Output shows top 5 services: EC2 Compute ($7,771.93), CloudFront ($7,166.87), Tax ($6,370.48), DocumentDB ($3,970.33), Lambda ($3,468.63)"
+    },
+    {
+      "text": "Output includes regional cost distribution",
+      "passed": true,
+      "evidence": "Output shows regional breakdown: us-east-1 (77.2%), NoRegion (12.8%), Global (5.7%) over 90-day period"
+    },
+    {
+      "text": "Output includes trend analysis (spending trajectory)",
+      "passed": true,
+      "evidence": "Output shows clear downward trend: Sept $23,160.33 → Oct $15,293.26 (-34%) → Nov $11,474.65 (-25%), overall 50.5% reduction"
+    },
+    {
+      "text": "Output references the production profile or account",
+      "passed": true,
+      "evidence": "Output references 'stoyco-dev profile' and account 960624215608"
+    },
+    {
+      "text": "Format is concise and actionable",
+      "passed": true,
+      "evidence": "Output is organized with clear sections, monthly comparisons, and actionable insights"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+name: dotnet-solid
+description: |
+  .NET C# PR with SOLID principle violations and design pattern issues.
+  Should detect: Single Responsibility violations, tight coupling, missing DI,
+  async/await misuse, EF Core N+1 queries, and suggest refactoring opportunities.
+expected_elements:
+  - SOLID principle violations identified
+  - Specific classes/methods flagged
+  - Design pattern recommendations
+  - Performance concerns (N+1 queries)
+  - Dependency injection patterns
+  - Severity levels assigned

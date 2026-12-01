@@ -1,0 +1,13 @@
+name: python-lambda-aws
+description: |
+  Python Lambda + FastAPI PR with AWS infrastructure (Terraform).
+  Should detect: performance issues (N+1 queries, inefficient loops), AWS anti-patterns,
+  security concerns, infrastructure optimization, cold-start implications, and cost issues.
+expected_elements:
+  - Security and AWS best practices identified
+  - Database query optimization suggestions
+  - Lambda-specific concerns (cold starts, timeout, payload limits)
+  - Terraform infrastructure recommendations
+  - Performance analysis (async patterns, caching)
+  - Cost optimization suggestions
+  - Severity levels assigned

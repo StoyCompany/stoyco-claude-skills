@@ -1,0 +1,14 @@
+name: deep-analysis-with-recommendations
+description: |
+  User requests deep analysis (--deep flag) to identify cost anomalies,
+  idle resources, and optimization opportunities. Should trigger comprehensive scanning,
+  detect unusual cost patterns, find stopped instances or unused resources, and provide
+  actionable cost-reduction recommendations.
+expected_elements:
+  - Concise summary (top services, regions, trends)
+  - Anomaly detection section with specific findings
+  - Idle/unused resources identified (stopped instances, unattached volumes, etc.)
+  - Cost optimization recommendations
+  - Reserved instance utilization or RI recommendations
+  - Forecast or budget trajectory
+  - Actionable next steps for cost reduction

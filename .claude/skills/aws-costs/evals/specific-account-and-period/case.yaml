@@ -1,0 +1,12 @@
+name: specific-account-and-period
+description: |
+  User requests analysis with specific AWS profile and extended time period (90 days).
+  Should correctly parse the profile name and fetch data for the full 90-day window,
+  showing trend analysis and ensuring data respects the longer period.
+expected_elements:
+  - Explicit reference to production profile / correct account
+  - 90-day period reflected in trend analysis
+  - Service breakdown with 90-day aggregation
+  - Regional breakdown
+  - Trend indicators showing spending trajectory
+  - Concise format (not deep analysis)

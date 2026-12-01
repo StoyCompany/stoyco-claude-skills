@@ -1,0 +1,12 @@
+{
+  "eval_name": "specific-account-and-period",
+  "prompt": "Can you analyze our production AWS account (profile: production) for the last 90 days? I want to see if spending has been increasing over time and get a snapshot of costs by service and region.",
+  "assertions": [
+    "Output respects the 90-day time period",
+    "Output shows cost breakdown by service over 90 days",
+    "Output includes regional cost distribution",
+    "Output includes trend analysis (spending trajectory)",
+    "Output references the production profile or account",
+    "Format is concise and actionable"
+  ]
+}

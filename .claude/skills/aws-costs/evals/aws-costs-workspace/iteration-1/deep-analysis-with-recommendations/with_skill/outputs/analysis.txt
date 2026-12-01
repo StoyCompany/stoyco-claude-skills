@@ -1,0 +1,593 @@
+╔════════════════════════════════════════════════════════════╗
+║ AWS DEEP COST ANALYSIS — Account 960624215608
+║ Analysis Date: Mon Nov 30 14:57:40 -05 2026
+╚════════════════════════════════════════════════════════════╝
+
+Analysis Period: 2026-10-31 to 2026-11-30 (30 days)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. TOP SERVICES BY COST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-------------------------------------------------------
+|                   GetCostAndUsage                   |
+||                       Keys                        ||
+|+---------------------------------------------------+|
+||  AWS CloudTrail                                   ||
+|+---------------------------------------------------+|
+||                      Metrics                      ||
+|+---------------------------------------------------+|
+|||                  UnblendedCost                  |||
+||+----------------------------+--------------------+||
+|||           Amount           |       Unit         |||
+||+----------------------------+--------------------+||
+|||  8.70456                   |  USD               |||
+||+----------------------------+--------------------+||
+|                   GetCostAndUsage                   |
+||                       Keys                        ||
+|+---------------------------------------------------+|
+||  AWS Config                                       ||
+|+---------------------------------------------------+|
+||                      Metrics                      ||
+|+---------------------------------------------------+|
+|||                  UnblendedCost                  |||
+||+--------------------------+----------------------+||
+|||          Amount          |        Unit          |||
+||+--------------------------+----------------------+||
+|||  8.262                   |  USD                 |||
+||+--------------------------+----------------------+||
+|                   GetCostAndUsage                   |
+||                       Keys                        ||
+|+---------------------------------------------------+|
+||  Amazon CloudFront                                ||
+|+---------------------------------------------------+|
+||                      Metrics                      ||
+|+---------------------------------------------------+|
+|||                  UnblendedCost                  |||
+||+--------------------------------+----------------+||
+|||             Amount             |     Unit       |||
+||+--------------------------------+----------------+||
+|||  8.0465004061                  |  USD           |||
+||+--------------------------------+----------------+||
+|                   GetCostAndUsage                   |
+||                       Keys                        ||
+|+---------------------------------------------------+|
+||  Amazon Elastic Compute Cloud - Compute           ||
+|+---------------------------------------------------+|
+||                      Metrics                      ||
+|+---------------------------------------------------+|
+|||                  UnblendedCost                  |||
+||+---------------------------------+---------------+||
+|||             Amount              |     Unit      |||
+||+---------------------------------+---------------+||
+|||  74.6967007978                  |  USD          |||
+||+---------------------------------+---------------+||
+|                   GetCostAndUsage                   |
+||                       Keys                        ||
+|+---------------------------------------------------+|
+||  Amazon Virtual Private Cloud                     ||
+|+---------------------------------------------------+|
+||                      Metrics                      ||
+|+---------------------------------------------------+|
+|||                  UnblendedCost                  |||
+||+--------------------------------+----------------+||
+|||             Amount             |     Unit       |||
+||+--------------------------------+----------------+||
+|||  7.9275861791                  |  USD           |||
+||+--------------------------------+----------------+||
+|                   GetCostAndUsage                   |
+||                       Keys                        ||
+|+---------------------------------------------------+|
+||  Amazon Elastic Container Service for Kubernetes  ||
+|+---------------------------------------------------+|
+||                      Metrics                      ||
+|+---------------------------------------------------+|
+|||                  UnblendedCost                  |||
+||+--------------------------+----------------------+||
+|||          Amount          |        Unit          |||
+||+--------------------------+----------------------+||
+|||  7.2                     |  USD                 |||
+||+--------------------------+----------------------+||
+|                   GetCostAndUsage                   |
+||                       Keys                        ||
+|+---------------------------------------------------+|
+||  Amazon ElastiCache                               ||
+|+---------------------------------------------------+|
+||                      Metrics                      ||
+|+---------------------------------------------------+|
+|||                  UnblendedCost                  |||
+||+--------------------------------+----------------+||
+|||             Amount             |     Unit       |||
+||+--------------------------------+----------------+||
+|||  6.0008787062                  |  USD           |||
+||+--------------------------------+----------------+||
+|                   GetCostAndUsage                   |
+||                       Keys                        ||
+|+---------------------------------------------------+|
+||  Amazon Elastic Load Balancing                    ||
+|+---------------------------------------------------+|
+||                      Metrics                      ||
+|+---------------------------------------------------+|
+|||                  UnblendedCost                  |||
+||+--------------------------------+----------------+||
+|||             Amount             |     Unit       |||
+||+--------------------------------+----------------+||
+|||  5.8344030698                  |  USD           |||
+||+--------------------------------+----------------+||
+|                   GetCostAndUsage                   |
+||                       Keys                        ||
+|+---------------------------------------------------+|
+||  AWS Security Hub                                 ||
+|+---------------------------------------------------+|
+||                      Metrics                      ||
+|+---------------------------------------------------+|
+|||                  UnblendedCost                  |||
+||+----------------------------+--------------------+||
+|||           Amount           |       Unit         |||
+||+----------------------------+--------------------+||
+|||  5.30372                   |  USD               |||
+||+----------------------------+--------------------+||
+|                   GetCostAndUsage                   |
+||                       Keys                        ||
+|+---------------------------------------------------+|
+||  AWS Lambda                                       ||
+|+---------------------------------------------------+|
+||                      Metrics                      ||
+|+---------------------------------------------------+|
+|||                  UnblendedCost                  |||
+||+---------------------------------+---------------+||
+|||             Amount              |     Unit      |||
+||+---------------------------------+---------------+||
+|||  47.7091187825                  |  USD          |||
+||+---------------------------------+---------------+||
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. COST BY REGION (Top 5)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+--------------------------------
+|        GetCostAndUsage       |
+||            Keys            ||
+|+----------------------------+|
+||  us-east-1                 ||
+|+----------------------------+|
+||           Metrics          ||
+|+----------------------------+|
+|||       UnblendedCost      |||
+||+-----------------+--------+||
+|||     Amount      | Unit   |||
+||+-----------------+--------+||
+|||  313.6662823428 |  USD   |||
+||+-----------------+--------+||
+|        GetCostAndUsage       |
+||            Keys            ||
+|+----------------------------+|
+||  global                    ||
+|+----------------------------+|
+||           Metrics          ||
+|+----------------------------+|
+|||       UnblendedCost      |||
+||+-----------------+--------+||
+|||     Amount      | Unit   |||
+||+-----------------+--------+||
+|||  15.270756464   |  USD   |||
+||+-----------------+--------+||
+|        GetCostAndUsage       |
+||            Keys            ||
+|+----------------------------+|
+||  sa-east-1                 ||
+|+----------------------------+|
+||           Metrics          ||
+|+----------------------------+|
+|||       UnblendedCost      |||
+||+-----------------+--------+||
+|||     Amount      | Unit   |||
+||+-----------------+--------+||
+|||  0.9800035213   |  USD   |||
+||+-----------------+--------+||
+|        GetCostAndUsage       |
+||            Keys            ||
+|+----------------------------+|
+||  us-east-2                 ||
+|+----------------------------+|
+||           Metrics          ||
+|+----------------------------+|
+|||       UnblendedCost      |||
+||+-----------------+--------+||
+|||     Amount      | Unit   |||
+||+-----------------+--------+||
+|||  0.8045784406   |  USD   |||
+||+-----------------+--------+||
+|        GetCostAndUsage       |
+||            Keys            ||
+|+----------------------------+|
+||  eu-west-1                 ||
+|+----------------------------+|
+||           Metrics          ||
+|+----------------------------+|
+|||       UnblendedCost      |||
+||+-----------------+--------+||
+|||     Amount      | Unit   |||
+||+-----------------+--------+||
+|||  0.1910966463   |  USD   |||
+||+-----------------+--------+||
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. DAILY COST TREND & ANOMALY DETECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-----------------------------------
+|         GetCostAndUsage         |
++------------------+--------------+
+|       Cost       |    Date      |
++------------------+--------------+
+|  330.9922198252  |  2026-10-31  |
+|  2164.267486925  |  2026-11-01  |
+|  328.5171454943  |  2026-11-02  |
+|  330.5417617174  |  2026-11-03  |
+|  338.0915536256  |  2026-11-04  |
+|  341.4676697074  |  2026-11-05  |
+|  1050.5136667234 |  2026-11-06  |
+|  328.4960418465  |  2026-11-07  |
+|  330.9645395931  |  2026-11-08  |
+|  339.5269993398  |  2026-11-09  |
+|  314.9619023011  |  2026-11-10  |
+|  306.5581688202  |  2026-11-11  |
+|  310.5004723467  |  2026-11-12  |
+|  343.109425464   |  2026-11-13  |
+|  289.0043451573  |  2026-11-14  |
+|  280.0343939058  |  2026-11-15  |
+|  283.4385725738  |  2026-11-16  |
+|  295.7399598865  |  2026-11-17  |
+|  295.5998176789  |  2026-11-18  |
+|  305.8284035532  |  2026-11-19  |
+|  321.3719005773  |  2026-11-20  |
+|  291.5582875631  |  2026-11-21  |
+|  294.25274715    |  2026-11-22  |
+|  290.2230123603  |  2026-11-23  |
+|  293.4779971546  |  2026-11-24  |
+|  290.3667452641  |  2026-11-25  |
+|  289.238283377   |  2026-11-26  |
+|  287.9788835372  |  2026-11-27  |
+|  269.7783224412  |  2026-11-28  |
+|  270.0113562897  |  2026-11-29  |
++------------------+--------------+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. IDLE EC2 INSTANCES DETECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Running EC2 instances:
+--------------------------------------------------------------------------------
+|                               DescribeInstances                              |
++----------------------+-----------------------------+----------+--------------+
+|      InstanceId      |         LaunchTime          |  State   |    Type      |
++----------------------+-----------------------------+----------+--------------+
+|  i-015dc9af5f0687da1 |  2026-07-07T15:44:24+00:00  |  running |  c6i.large   |
+|  i-049ac1f242d219407 |  2026-09-04T20:10:14+00:00  |  running |  t2.micro    |
+|  i-09ea783c0efae6cd4 |  2026-01-27T23:47:17+00:00  |  running |  m5a.8xlarge |
+|  i-0de1aca08818ba7df |  2025-04-30T04:22:39+00:00  |  running |  t2.micro    |
+|  i-04a2c5cd9eb7adee1 |  2025-11-27T17:14:38+00:00  |  running |  t3.xlarge   |
+|  i-0c705bcc3b8fa05ac |  2026-06-09T07:01:30+00:00  |  running |  m5.xlarge   |
+|  i-04b07cc85e3fd7e93 |  2026-07-14T16:55:51+00:00  |  running |  m5.xlarge   |
+|  i-0cc98ced683f70019 |  2026-06-09T07:01:30+00:00  |  running |  m5.xlarge   |
+|  i-04d86d249b1548116 |  2026-06-09T07:01:30+00:00  |  running |  m5.xlarge   |
+|  i-0340205e6e8a4007a |  2026-11-10T01:04:39+00:00  |  running |  t3.large    |
+|  i-007a1653f66b5ff67 |  2026-11-25T06:16:59+00:00  |  running |  t3.large    |
+|  i-04e4ba348e6d62d35 |  2026-11-25T06:48:09+00:00  |  running |  t3.large    |
+|  i-0a3f912e9ac789bf5 |  2026-11-25T06:30:00+00:00  |  running |  t3.large    |
+|  i-0604f9c7490a98423 |  2026-11-25T06:50:14+00:00  |  running |  t3.large    |
+|  i-092b2f06dad937d87 |  2026-11-25T06:24:01+00:00  |  running |  t3.large    |
+|  i-0852f74678a567c9f |  2026-11-30T12:21:45+00:00  |  running |  t3.large    |
+|  i-069415b5e15dcf2a8 |  2026-11-25T06:50:14+00:00  |  running |  t3.large    |
+|  i-08e468328211aef68 |  2026-11-25T08:41:20+00:00  |  running |  t3.large    |
+|  i-063011d63a5f80b70 |  2026-11-25T06:21:01+00:00  |  running |  t3.large    |
+|  i-008a3b16cf87a4361 |  2026-11-25T06:16:59+00:00  |  running |  t3.large    |
++----------------------+-----------------------------+----------+--------------+
+
+Stopped instances (potential cost savings if terminated):
+---------------------------------------------------------------------------------
+|                               DescribeInstances                               |
++----------------------+--------------------------------------------+-----------+
+|      InstanceId      |                 StopTime                   |   Type    |
++----------------------+--------------------------------------------+-----------+
+|  i-0824f1f89c8fb44f0 |  User initiated (2026-08-04 17:53:22 GMT)  |  t3.micro |
+|  i-05eaa081328c6378b |  User initiated (2026-08-04 17:13:50 GMT)  |  t3.large |
+|  i-04ed349b897277036 |  User initiated (2026-11-13 15:44:00 GMT)  |  t3.micro |
+|  i-0e82683f2df59314e |  User initiated (2026-11-17 12:28:34 GMT)  |  t3.micro |
++----------------------+--------------------------------------------+-----------+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. UNATTACHED EBS VOLUMES (Unused Resources)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+------------------------------------------------------------------------------------
+|                                  DescribeVolumes                                 |
++-----------------------------------+-------+------------+-------------------------+
+|            CreateTime             | Size  |   State    |        VolumeId         |
++-----------------------------------+-------+------------+-------------------------+
+|  2026-10-26T04:47:54.242000+00:00 |  30   |  available |  vol-0af9fbb5ea4153cc2  |
+|  2026-11-13T14:44:44.895000+00:00 |  5    |  available |  vol-07bc4dd8060066215  |
+|  2026-11-25T17:12:45.201000+00:00 |  10   |  available |  vol-0278545876d89e087  |
+|  2026-11-13T14:44:44.883000+00:00 |  10   |  available |  vol-000c504219aefecfc  |
+|  2026-11-13T13:09:58.116000+00:00 |  5    |  available |  vol-0f378b6884078f835  |
+|  2026-11-27T22:45:41.581000+00:00 |  5    |  available |  vol-0c5366185f4501fd8  |
+|  2026-11-27T22:21:21.035000+00:00 |  5    |  available |  vol-074a4a4ac2f36f035  |
+|  2026-11-26T14:52:08.838000+00:00 |  10   |  available |  vol-0460080d50bca98a1  |
+|  2026-10-24T01:45:37.123000+00:00 |  30   |  available |  vol-0b10a3b9bf368d43f  |
+|  2026-11-26T17:14:30.655000+00:00 |  10   |  available |  vol-0a0609b46436e4e27  |
+|  2026-11-27T22:21:45.201000+00:00 |  5    |  available |  vol-0498e80a8d6830785  |
+|  2026-11-25T08:22:35.947000+00:00 |  10   |  available |  vol-0f1e5aec85e82ad3d  |
+|  2026-11-27T22:45:40.246000+00:00 |  5    |  available |  vol-0af2e8952c112536d  |
+|  2026-11-25T07:47:59.420000+00:00 |  10   |  available |  vol-09072887aadba83f3  |
+|  2026-11-20T21:04:09.249000+00:00 |  10   |  available |  vol-0a00980a33ead78cb  |
++-----------------------------------+-------+------------+-------------------------+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. UNASSOCIATED ELASTIC IPs (Potential Cost)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+7. RDS INSTANCES & SNAPSHOTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RDS Instances:
+----------------------------------------------------------------------------------------------
+|                                     DescribeDBInstances                                    |
++-----------------+-------------------------------------+-------------------+----------------+
+| DBInstanceClass |        DBInstanceIdentifier         | DBInstanceStatus  |    Engine      |
++-----------------+-------------------------------------+-------------------+----------------+
+|  db.serverless  |  database-1-instance-1              |  stopped          |  aurora-mysql  |
+|  db.serverless  |  prod-stoyco-2023                   |  available        |  docdb         |
+|  db.serverless  |  prod-stoyco-20232                  |  available        |  docdb         |
+|  db.serverless  |  prod-stoyco-instance-1             |  available        |  aurora-mysql  |
+|  db.serverless  |  qa-stoyco-20232                    |  available        |  docdb         |
+|  db.t3.small    |  rds-financial-layer-prod-postgres  |  available        |  postgres      |
+|  db.serverless  |  stoyco-dev-2023                    |  stopped          |  docdb         |
+|  db.serverless  |  stoyco-dev-instance-1              |  stopped          |  aurora-mysql  |
+|  db.t4g.micro   |  stoyco-ledger-qa-postgres          |  available        |  postgres      |
++-----------------+-------------------------------------+-------------------+----------------+
+
+RDS Snapshots (potential cleanup candidates):
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+8. S3 BUCKETS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+--------------------------------------------------------------------------------------------------
+|                                           ListBuckets                                          |
++----------------------------+-------------------------------------------------------------------+
+|        CreationDate        |                               Name                                |
++----------------------------+-------------------------------------------------------------------+
+|  2026-11-04T17:13:12+00:00 |  agentica-community-qa-artifacts-960624215608-us-east-1           |
+|  2026-10-26T19:25:33+00:00 |  agentica-landing-tool-qa-published-960624215608                  |
+|  2026-10-26T19:25:33+00:00 |  agentica-landing-tool-qa-uploads-960624215608                    |
+|  2026-11-06T17:29:22+00:00 |  agentica-landings-qa-960624215608-us-east-1                      |
+|  2026-10-16T21:36:34+00:00 |  agentica-poc1-copilot-runtime-960624215608                       |
+|  2026-10-23T23:36:13+00:00 |  agentica-poc1-qa-operator-artifacts-960624215608                 |
+|  2026-10-16T16:48:27+00:00 |  agentica-poc1-recommendations-candidate-960624215608             |
+|  2026-11-12T18:53:17+00:00 |  agenticalandingspublisherqa-publicationbucket-cgzem4wpnz2x       |
+|  2025-01-09T04:05:18+00:00 |  alvarodiaztourcom                                                |
+|  2026-11-09T19:26:33+00:00 |  amazon-sagemaker-960624215608-us-east-1-4nvhahv9iv7icn           |
+|  2026-05-05T17:53:58+00:00 |  arrebyalejandro-terraform-state                                  |
+|  2024-11-26T16:40:09+00:00 |  assess-mondogdb-stoyco                                           |
+|  2024-03-08T22:31:37+00:00 |  athena-spill-stoyco-prod                                         |
+|  2026-03-06T19:47:04+00:00 |  aws-athena-query-results-960624215608-us-east-1                  |
+|  2024-05-24T23:47:38+00:00 |  aws-athena-query-results-960624215608-us-east-1-fpcmo00f         |
+|  2024-03-08T16:19:39+00:00 |  aws-athena-query-results-us-east-1-960624215608                  |
+|  2024-11-14T20:06:01+00:00 |  aws-cloudtrail-logs-960624215608-2d5c04ea                        |
+|  2024-08-15T22:37:50+00:00 |  aws-glue-assets-960624215608-us-east-1                           |
+|  2025-04-20T16:35:47+00:00 |  aws-sam-cli-managed-default-samclisourcebucket-hvsqri4uptkk      |
+|  2025-12-11T04:22:42+00:00 |  cdk-hnb659fds-assets-960624215608-us-east-1                      |
+|  2025-02-19T21:33:27+00:00 |  cf-templates-1fcewa7wykjuh-us-east-1                             |
+|  2026-02-12T17:45:23+00:00 |  chartmetric-terraform-state-960624215608                         |
+|  2023-12-20T16:59:58+00:00 |  codepipeline-us-east-1-204353885111                              |
+|  2025-10-27T02:33:40+00:00 |  codes-lambdas-qa                                                 |
+|  2024-12-10T17:38:12+00:00 |  collector-stoyco-prod                                            |
+|  2024-12-12T03:52:08+00:00 |  config-bucket-960624215608                                       |
+|  2025-07-21T18:15:31+00:00 |  contest-eladio-carreon                                           |
+|  2024-09-10T22:10:48+00:00 |  conversion-image-backup                                          |
+|  2024-09-10T19:12:50+00:00 |  convertion-image-test-temporal                                   |
+|  2025-11-12T18:17:38+00:00 |  core-schema-intelligence-engine-terraform-bucket                 |
+|  2025-10-29T01:30:57+00:00 |  cw-syn-results-stoyco-us-east-1                                  |
+|  2025-05-03T18:34:04+00:00 |  dannyocean                                                       |
+|  2025-09-03T23:14:45+00:00 |  deploy-static-alexponce-artifactbucket-8vjcduojlsz9              |
+|  2026-02-11T20:19:33+00:00 |  dev-chartmetric-artist-data                                      |
+|  2025-04-24T15:14:55+00:00 |  do-not-delete-ssm-diagnosis-960624215608-us-east-1-1gp82         |
+|  2025-11-03T20:21:33+00:00 |  documentacion-stoyco-terraform                                   |
+|  2026-02-17T15:51:38+00:00 |  ednita-nazario-landing-s3                                        |
+|  2026-07-10T14:39:58+00:00 |  grupo-frontera-media-bucket-prod                                 |
+|  2026-07-10T14:09:24+00:00 |  grupo-frontera-terraform-landing                                 |
+|  2026-04-08T18:38:03+00:00 |  grupo-frontera.com                                               |
+|  2026-03-09T14:51:16+00:00 |  grupofrontera-landing-s3                                         |
+|  2026-02-24T22:25:37+00:00 |  homegrown-landing-s3                                             |
+|  2023-12-18T16:01:15+00:00 |  imagenesstoyco2                                                  |
+|  2025-12-12T03:44:26+00:00 |  imagenesstoyco2-prod                                             |
+|  2023-12-16T04:21:51+00:00 |  imagenestoyco3                                                   |
+|  2026-01-30T23:25:18+00:00 |  images-stoyco-partners-prod                                      |
+|  2026-01-30T23:24:28+00:00 |  images-stoyco-partners-qa                                        |
+|  2023-12-07T16:24:57+00:00 |  infrastructure-state-terraform-2023                              |
+|  2026-06-05T16:01:20+00:00 |  landing-angular-prod-960624215608-20260605110118                 |
+|  2026-06-05T16:00:56+00:00 |  landing-angular-qa-960624215608-20260605110054                   |
+|  2026-04-24T22:44:14+00:00 |  landing-arcangel-octava-maravilla-tour                           |
+|  2026-08-28T22:03:57+00:00 |  landing-eladio-carrion-s3                                        |
+|  2025-07-14T15:18:42+00:00 |  landing-merch-eladio                                             |
+|  2026-08-05T00:05:39+00:00 |  landing-misa-s3                                                  |
+|  2025-07-11T02:10:24+00:00 |  landing-mora-vip-experiences                                     |
+|  2026-10-22T21:33:48+00:00 |  landing-page-optimization-prod-report-exports-960624215608       |
+|  2026-10-22T18:28:23+00:00 |  landing-page-optimization-qa-report-exports-960624215608         |
+|  2026-03-16T14:00:08+00:00 |  landing-page-oscar-maydon                                        |
+|  2026-08-06T23:07:38+00:00 |  landing-rimas-sport-fandom-s3                                    |
+|  2024-04-14T05:09:59+00:00 |  logger-stoyco                                                    |
+|  2025-08-06T17:09:47+00:00 |  lostfile-eladio-carreon                                          |
+|  2026-08-10T00:10:04+00:00 |  lostfilestaticsitedeploys-productionpipelineartifa-vrfzn8wa6wsg  |
+|  2026-08-10T00:10:04+00:00 |  lostfilestaticsitedeploys-testpipelineartifactsbuc-19ntftn8ygcu  |
+|  2025-11-26T18:56:38+00:00 |  lupi-landing-s3                                                  |
+|  2026-03-27T14:29:00+00:00 |  microsite-grupo-frontera                                         |
+|  2025-12-12T22:34:43+00:00 |  mora-landing-s3                                                  |
+|  2025-05-13T04:31:55+00:00 |  mora-marketplace                                                 |
+|  2025-05-13T19:11:31+00:00 |  mora.evento                                                      |
+|  2026-03-06T18:37:40+00:00 |  prod-chartmetric-artist-data                                     |
+|  2025-12-08T23:53:31+00:00 |  prod-videos-funding-projects                                     |
+|  2025-12-08T23:45:12+00:00 |  prod-videos-ingest                                               |
+|  2025-12-08T23:45:10+00:00 |  prod-videos-packaged                                             |
+|  2025-12-08T23:45:11+00:00 |  prod-videos-packaged-funding-projects                            |
+|  2026-02-11T17:15:31+00:00 |  pruebas-charmetrics                                              |
+|  2026-02-11T22:08:30+00:00 |  qa-chartmetric-artist-data                                       |
+|  2025-11-10T16:40:19+00:00 |  qa-videos-funding-projects                                       |
+|  2025-10-13T14:31:17+00:00 |  qa-videos-ingest                                                 |
+|  2025-10-13T14:33:43+00:00 |  qa-videos-packaged                                               |
+|  2025-11-10T16:48:08+00:00 |  qa-videos-packaged-funding-projects                              |
+|  2024-03-22T00:24:53+00:00 |  query-results-stoyco                                             |
+|  2025-07-30T20:23:22+00:00 |  radio-media-public                                               |
+|  2023-12-16T04:11:42+00:00 |  rbd-desarrollo                                                   |
+|  2023-12-16T04:31:28+00:00 |  rbd-production                                                   |
+|  2023-12-16T04:21:27+00:00 |  rbd-testing                                                      |
+|  2026-06-09T18:35:05+00:00 |  redirect-alvarodiaz-tour                                         |
+|  2026-07-07T17:47:09+00:00 |  redirect-topboy                                                  |
+|  2025-12-09T19:09:06+00:00 |  s3-esa-noche-termino-de-dia                                      |
+|  2026-10-13T23:01:19+00:00 |  s3-financial-layer-prod-backups-960624215608-us-east-1           |
+|  2026-10-13T23:01:19+00:00 |  s3-financial-layer-prod-gold-960624215608-us-east-1              |
+|  2026-10-13T23:01:18+00:00 |  s3-financial-layer-prod-raw-960624215608-us-east-1               |
+|  2025-12-10T22:28:25+00:00 |  s3-omar-courtz-landing                                           |
+|  2026-09-24T22:00:41+00:00 |  s3-stoyco-prod-announcement-reports                              |
+|  2024-09-27T05:48:34+00:00 |  s3-stoyco-resourses                                              |
+|  2023-12-16T05:03:51+00:00 |  s3-web-stoyco                                                    |
+|  2023-12-16T04:58:41+00:00 |  sandbox-stoyco                                                   |
+|  2024-06-24T13:15:30+00:00 |  secure-mnemonic-storage                                          |
+|  2024-05-28T04:07:14+00:00 |  sonarqube-dev-stoyco                                             |
+|  2024-03-08T20:31:52+00:00 |  spillbucket-stoyco-prod                                          |
+|  2024-08-21T18:01:57+00:00 |  spillbucket-stoyco-qa                                            |
+|  2024-04-08T15:20:29+00:00 |  stack-load-testing-dltcommonresourceslogsbucket48a-ezmjoum2syne  |
+|  2024-04-08T15:20:54+00:00 |  stack-load-testing-dltconsoleresourcesdltcloudfron-il3bjk0buwxu  |
+|  2024-04-08T15:24:33+00:00 |  stack-load-testing-dlttestrunnerstoragedltscenario-dhblsnkomdhk  |
+|  2023-12-20T15:32:07+00:00 |  stoyco                                                           |
+|  2026-10-24T06:42:42+00:00 |  stoyco-alb-logs-960624215608-us-east-1                           |
+|  2024-05-24T07:21:31+00:00 |  stoyco-analytics                                                 |
+|  2026-09-17T18:24:20+00:00 |  stoyco-archivos-eladio-assets-prod                               |
+|  2026-08-31T22:31:54+00:00 |  stoyco-artist-routing-prod                                       |
+|  2026-08-31T22:36:03+00:00 |  stoyco-artist-routing-qa                                         |
+|  2024-08-29T23:28:11+00:00 |  stoyco-backoffice-docs-1b4e28ba                                  |
+|  2026-09-24T17:22:31+00:00 |  stoyco-bedrock-invocation-logs-960624215608                      |
+|  2026-03-11T19:08:31+00:00 |  stoyco-behavioral-events--serverlessdeploymentbuck-4pqi9xj5jxff  |
+|  2026-02-20T01:15:13+00:00 |  stoyco-behavioral-events--serverlessdeploymentbuck-i56ia8jv3fuu  |
+|  2026-03-11T19:09:00+00:00 |  stoyco-behavioral-events-prod-events                             |
+|  2026-02-20T01:15:42+00:00 |  stoyco-behavioral-events-qa-events                               |
+|  2026-03-02T11:58:01+00:00 |  stoyco-campaign-reports-960624215608                             |
+|  2026-03-04T22:54:39+00:00 |  stoyco-campaign-reports-prod-960624215608                        |
+|  2026-11-04T19:15:38+00:00 |  stoyco-catalogs                                                  |
+|  2026-09-03T14:13:47+00:00 |  stoyco-checkout-prod                                             |
+|  2026-09-03T13:59:10+00:00 |  stoyco-checkout-qa                                               |
+|  2026-08-13T14:52:58+00:00 |  stoyco-cloudfront-logs-1786632775                                |
+|  2025-06-03T19:20:59+00:00 |  stoyco-communities                                               |
+|  2026-05-06T21:30:18+00:00 |  stoyco-community-sync-tfstate                                    |
+|  2026-04-20T05:40:43+00:00 |  stoyco-datalake-gold-prod                                        |
+|  2026-04-20T05:40:43+00:00 |  stoyco-datalake-raw-prod                                         |
+|  2026-04-20T05:40:43+00:00 |  stoyco-datalake-silver-prod                                      |
+|  2026-10-21T17:29:02+00:00 |  stoyco-devops-agent-audit-960624215608                           |
+|  2026-01-30T10:10:17+00:00 |  stoyco-docs-sync-control                                         |
+|  2026-08-19T21:13:55+00:00 |  stoyco-eladio-lostfiles-qa-1787174033                            |
+|  2023-12-11T17:49:28+00:00 |  stoyco-general-purpose-assets                                    |
+|  2026-07-29T15:30:50+00:00 |  stoyco-integrity-reports                                         |
+|  2025-07-24T18:00:53+00:00 |  stoyco-lambda-bryant-ganster                                     |
+|  2026-11-19T16:13:37+00:00 |  stoyco-lambda-deployments-prod                                   |
+|  2026-04-24T21:27:17+00:00 |  stoyco-lambda-deployments-qa                                     |
+|  2025-09-03T12:32:34+00:00 |  stoyco-landing-alexponse-b883                                    |
+|  2026-05-19T20:26:17+00:00 |  stoyco-landing-alvaro-diaz-omakaze                               |
+|  2026-05-27T21:50:59+00:00 |  stoyco-landing-arcangel                                          |
+|  2026-05-26T14:41:30+00:00 |  stoyco-landing-condolor                                          |
+|  2025-07-26T00:22:01+00:00 |  stoyco-landing-corinasmith                                       |
+|  2026-06-05T22:02:01+00:00 |  stoyco-landing-cultura-profetica                                 |
+|  2026-06-24T22:42:22+00:00 |  stoyco-landing-dei-v                                             |
+|  2026-07-10T20:25:14+00:00 |  stoyco-landing-ednita                                            |
+|  2026-08-12T02:21:29+00:00 |  stoyco-landing-fandom                                            |
+|  2026-05-14T23:11:34+00:00 |  stoyco-landing-grupo-frontera                                    |
+|  2024-06-12T17:40:41+00:00 |  stoyco-landing-humbe                                             |
+|  2025-10-10T14:57:55+00:00 |  stoyco-landing-judelines                                         |
+|  2024-06-20T17:38:26+00:00 |  stoyco-landing-katteyes                                          |
+|  2026-07-10T20:26:21+00:00 |  stoyco-landing-los-claxons                                       |
+|  2026-10-02T00:28:57+00:00 |  stoyco-landing-losflavorz                                        |
+|  2026-06-22T14:43:08+00:00 |  stoyco-landing-nyxn                                              |
+|  2025-09-04T04:45:51+00:00 |  stoyco-landing-paloma-aec5                                       |
+|  2025-09-23T17:35:01+00:00 |  stoyco-landing-qa-8b5b                                           |
+|  2026-06-16T21:57:56+00:00 |  stoyco-landing-ryan-castro                                       |
+|  2026-05-07T12:41:49+00:00 |  stoyco-landing-secho-gang                                        |
+|  2024-06-24T16:52:39+00:00 |  stoyco-landing-spotify-login                                     |
+|  2024-06-20T18:33:18+00:00 |  stoyco-landing-strangehuman                                      |
+|  2026-04-24T18:40:19+00:00 |  stoyco-landing-tombochio                                         |
+|  2026-05-20T20:34:17+00:00 |  stoyco-landing-topboy                                            |
+|  2026-10-06T12:36:21+00:00 |  stoyco-landings-prod                                             |
+|  2024-05-06T21:09:38+00:00 |  stoyco-langing-peso-pulma-lapeople                               |
+|  2024-04-15T15:28:47+00:00 |  stoyco-langinpages-static                                        |
+|  2026-05-22T04:28:31+00:00 |  stoyco-ledger-qa-backups-960624215608-us-east-1                  |
+|  2026-05-22T04:28:31+00:00 |  stoyco-ledger-qa-gold-960624215608-us-east-1                     |
+|  2026-05-22T04:28:31+00:00 |  stoyco-ledger-qa-raw-960624215608-us-east-1                      |
+|  2026-11-24T15:56:50+00:00 |  stoyco-logmoen-prod                                              |
+|  2026-03-30T17:20:29+00:00 |  stoyco-logs-general                                              |
+|  2025-08-26T00:28:21+00:00 |  stoyco-marcamp-alwayson-4e7c                                     |
+|  2024-05-22T14:22:16+00:00 |  stoyco-medias-dev                                                |
+|  2024-09-11T21:59:22+00:00 |  stoyco-medias-prod                                               |
+|  2024-09-11T21:58:49+00:00 |  stoyco-medias-qa                                                 |
+|  2024-05-22T14:22:04+00:00 |  stoyco-nft-dev                                                   |
+|  2024-08-09T21:41:46+00:00 |  stoyco-nft-prod                                                  |
+|  2024-08-02T12:09:24+00:00 |  stoyco-nft-qa                                                    |
+|  2026-08-03T18:29:08+00:00 |  stoyco-notification-user-ids-prod                                |
+|  2026-06-01T19:45:34+00:00 |  stoyco-notification-user-ids-qa                                  |
+|  2025-09-03T21:50:19+00:00 |  stoyco-pipeline-artifacts-alexponce                              |
+|  2025-09-04T04:33:51+00:00 |  stoyco-pipeline-artifacts-shared                                 |
+|  2025-08-26T21:19:19+00:00 |  stoyco-sergio-ramos-a365                                         |
+|  2026-06-07T10:33:07+00:00 |  stoyco-terraform-state-960624215608                              |
+|  2026-05-20T20:03:05+00:00 |  stoyco-terraform-state-960624215608-us-east-1                    |
+|  2026-04-20T05:25:07+00:00 |  stoyco-terraform-state-prod                                      |
+|  2026-06-19T14:34:37+00:00 |  stoyco-ticketing-queue-tfstate                                   |
+|  2025-09-17T22:33:41+00:00 |  stoyco-unity-webgame-eladio-9bba                                 |
+|  2026-06-07T10:43:23+00:00 |  stoyco-wallet-prod-passes                                        |
+|  2026-06-07T10:36:10+00:00 |  stoyco-wallet-prod-templates                                     |
+|  2026-04-18T14:29:55+00:00 |  stoyco-wallet-qa-passes                                          |
+|  2026-06-07T06:14:14+00:00 |  stoyco-wallet-qa-templates                                       |
+|  2025-03-20T16:55:51+00:00 |  stoyco.pinpoint                                                  |
+|  2026-11-07T00:58:45+00:00 |  stoycoknowledgepoc-artistdocuments08a45711-jecym5hptbxk          |
+|  2026-11-02T05:18:54+00:00 |  stoycoknowledgepoc-documents7e5b2978-rg38ymnr7y0q                |
+|  2026-11-10T06:06:27+00:00 |  stoycoknowledgepoc-eladiodocuments45cfb6e2-fvbtxrvidlgj          |
+|  2026-11-13T03:00:07+00:00 |  stoycoknowledgepoc-moradocuments2951b3fd-94w9nkz1jl8d            |
+|  2023-12-16T04:31:41+00:00 |  stoycoo                                                          |
+|  2025-12-16T16:55:54+00:00 |  streaming-pro                                                    |
+|  2025-12-12T15:36:53+00:00 |  streaming-qa                                                     |
+|  2026-06-04T15:29:36+00:00 |  swagger-ui-financial-ledger                                      |
+|  2026-06-11T18:48:22+00:00 |  temporal-bucket-lambda-registration                              |
+|  2026-04-16T13:18:48+00:00 |  test-landing-pages-stoyco                                        |
+|  2026-05-27T13:18:48+00:00 |  test-landing-pages-stoyco2                                       |
+|  2026-07-10T19:05:27+00:00 |  test-landing-pages-stoyco3                                       |
+|  2025-11-14T23:29:07+00:00 |  triste-pero-bien-cbrn                                            |
+|  2023-12-16T04:35:22+00:00 |  videosstoyco-app-dev                                             |
+|  2023-12-16T04:38:16+00:00 |  videosstoyco-prod                                                |
+|  2026-04-30T15:26:21+00:00 |  yandel-landing-page                                              |
++----------------------------+-------------------------------------------------------------------+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+9. OPTIMIZATION RECOMMENDATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ IMMEDIATE ACTIONS (High Priority):
+  1. Remove unattached EBS volumes (available status)
+  2. Release unassociated Elastic IPs (ongoing charges even when not in use)
+  3. Terminate stopped EC2 instances not needed for backup
+  4. Delete old RDS snapshots (>90 days)
+
+✓ MEDIUM-TERM OPTIMIZATION:
+  1. Consider Reserved Instances for predictable workloads
+  2. Use Savings Plans for compute resources
+  3. Enable S3 Intelligent-Tiering for cost optimization
+  4. Review security groups and NAT gateway usage
+
+✓ LONG-TERM STRATEGY:
+  1. Implement cost allocation tags across all resources
+  2. Set up AWS Budgets with alerts
+  3. Use AWS Compute Optimizer for recommendations
+  4. Monitor unused resources using AWS Trusted Advisor
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+10. COST SUMMARY & FORECAST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Current Period (30 days): $330.9922198252
+Average Daily Cost: $11.03
+Projected Monthly Cost: $330.99
+
+⚠ NOTE: This forecast assumes consistent usage patterns.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Analysis completed: Mon Nov 30 14:57:49 -05 2026
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

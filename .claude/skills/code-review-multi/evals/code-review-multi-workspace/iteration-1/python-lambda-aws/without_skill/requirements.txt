@@ -1,0 +1,9 @@
+fastapi==0.104.1
+mangum==0.17.0
+boto3==1.26.137
+aioboto3==12.0.0
+# DEPENDENCY: Missing pinned versions for key dependencies
+# SECURITY: boto3 1.26.137 is outdated (current is 1.33+)
+# SECURITY: No requirements-lock.txt for reproducible builds
+# MISSING: Dev dependencies (pytest, black, flake8, mypy)
+# MISSING: Security scanning requirements (bandit, safety)

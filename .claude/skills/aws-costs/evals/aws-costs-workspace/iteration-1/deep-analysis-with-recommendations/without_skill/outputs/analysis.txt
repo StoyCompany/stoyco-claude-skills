@@ -1,0 +1,575 @@
+================================================================================
+                AWS COST ANALYSIS - DEEP DIVE REPORT
+                Account: 960624215608
+                Analysis Period: November 23-30, 2026
+================================================================================
+
+EXECUTIVE SUMMARY
+================================================================================
+Total 7-Day Cost: $2,038.65 USD
+Average Daily Cost: $291.24 USD
+Cost Trend: Relatively stable with 1 significant spike on Nov 20 ($320.26)
+Main Concern: EC2 compute dominates at 25.8% of total costs ($525.74)
+
+KEY FINDINGS:
+✓ 4 stopped EC2 instances still accumulating costs
+✓ 15 unattached EBS volumes wasting storage costs
+✓ 3 stopped RDS database instances (not accruing compute costs when stopped)
+✓ 10+ unnamed EC2 instances (potential orphaned resources)
+✓ 1 large m5a.8xlarge instance running at 34% CPU utilization
+✓ 7 EBS snapshots (220 GB total) with unclear retention policy
+✓ Cost spike on Nov 20 ($320.26) - 10% higher than average
+
+
+================================================================================
+1. COST OVERVIEW
+================================================================================
+
+7-Day Total Cost Breakdown:
+  - Total Cost (Nov 23-30):         $2,038.65
+  - Average Daily Cost:             $291.24
+  - Highest Day (Nov 20):           $320.26
+  - Lowest Day (Nov 28):            $271.43
+  - Variance Range:                 $48.83 (17% variance)
+
+Monthly Projection (730 hours):
+  - Projected Monthly Cost:         $8,969.50
+  - Based on current 7-day rate
+
+
+================================================================================
+2. COST BREAKDOWN BY SERVICE (Top 20)
+================================================================================
+
+Rank  Service                                           Cost      % of Total
+----  -------                                           -----     ----------
+ 1.   Amazon EC2 Compute                               $525.74    25.8%
+ 2.   Amazon DocumentDB                                $179.85     8.8%
+ 3.   Amazon QuickSight                                $133.97     6.6%
+ 4.   Amazon S3                                        $120.42     5.9%
+ 5.   EC2 - Other                                      $110.67     5.4%
+ 6.   Amazon Detective                                 $107.65     5.3%
+ 7.   Amazon RDS                                       $84.38      4.1%
+ 8.   AWS WAF                                          $79.51      3.9%
+ 9.   Amazon CloudWatch                                $76.79      3.8%
+10.   AWS CloudTrail                                   $74.55      3.7%
+11.   Amazon VPC                                       $54.84      2.7%
+12.   AWS Config                                       $54.74      2.7%
+13.   Amazon GuardDuty                                 $52.60      2.6%
+14.   Amazon EKS                                       $50.40      2.5%
+15.   Amazon ElastiCache                               $42.01      2.1%
+16.   AWS Security Hub                                 $41.87      2.1%
+17.   Amazon ELB                                       $40.36      2.0%
+18.   Amazon Lightsail                                 $28.83      1.4%
+19.   Amazon Inspector                                 $26.62      1.3%
+20.   AWS Glue                                         $21.64      1.1%
+
+CRITICAL OBSERVATION:
+The top 5 services account for $959.98 (47.1%) of costs:
+- EC2 (compute + other): $636.41 (31.2%)
+- DocumentDB: $179.85 (8.8%)
+- QuickSight: $133.97 (6.6%)
+- S3: $120.42 (5.9%)
+
+These four categories should be your primary optimization focus.
+
+
+================================================================================
+3. COST BREAKDOWN BY REGION
+================================================================================
+
+Region         Cost        % of Total    Key Services
+------         -----       ----------    --------------------
+us-east-1      $1,869.86   91.7%        EC2, RDS, CloudTrail
+global          $110.42    5.4%         IAM, WAF, Config, etc
+us-east-2      $5.64       0.3%         Minimal usage
+eu-west-1      $1.04       0.05%        Minimal usage
+Others          $0.38      <0.1%        Negligible
+
+REGIONAL OPTIMIZATION:
+us-east-1 dominates 91.7% of costs. All major workloads are concentrated here.
+Consider reviewing if multi-region is truly necessary for the other regions
+showing minimal costs.
+
+
+================================================================================
+4. COST ANOMALIES & TRENDS
+================================================================================
+
+Daily Cost Trend (Nov 16-30):
+Date        Cost      Change from Prev  Notes
+----        ----      ----------------  -------------------
+Nov 16      $281.13   --                Baseline
+Nov 17      $293.39   +4.4%             Gradual increase
+Nov 18      $292.75   -0.2%             Slight dip
+Nov 19      $303.51   +3.7%             Rising trend
+Nov 20      $320.26   +5.5%             **SPIKE - HIGHEST**
+Nov 21      $290.50   -9.3%             **Sharp drop**
+Nov 22      $293.23   +0.9%             Stabilizing
+Nov 23      $289.06   -1.4%             Trend normalization
+Nov 24      $291.65   +0.9%             Stable
+Nov 25      $288.30   -1.1%             Slight dip
+Nov 26      $287.69   -0.2%             Stable
+Nov 27      $287.50   -0.07%            Stable
+Nov 28      $271.43   -5.6%             Lower cost
+Nov 29      $272.00   +0.2%             Stabilized at lower level
+
+ANOMALY ANALYSIS:
+1. SPIKE ON NOV 20: +$29.13 from baseline (+10%)
+   - Suggests temporary workload increase or resource launch
+   - Followed by sharp correction on Nov 21 (-9.3%)
+   - Pattern consistent with batch job, testing, or failed cleanup
+
+2. COST REDUCTION TREND (Nov 28-29): Dropped 5.6% from previous highs
+   - Possible stopped instances or resource termination
+   - May indicate partial remediation of earlier spike
+
+3. CURRENT BASELINE: ~$287-290/day
+   - Represents 'normal' operating cost
+   - May be artificially high due to stopped/idle resources
+
+
+================================================================================
+5. IDLE & UNUSED RESOURCES ANALYSIS
+================================================================================
+
+A. EC2 INSTANCES
+-----------
+
+RUNNING INSTANCES (20 total):
+
+  1. Active Production Workloads (Named Instances):
+     - i-015dc9af5f0687da1  (c6i.large)    stoyco-prod-ec2-bastion
+     - i-049ac1f242d219407  (t2.micro)    stoyco-qa-ec2-bastion
+     - i-09ea783c0efae6cd4  (m5a.8xlarge) **Stoyco-online-radio**
+     - i-0de1aca08818ba7df  (t2.micro)    wordpress-stoyco-template
+     - i-04a2c5cd9eb7adee1  (t3.xlarge)   Stoyco-online-radio-DEV
+     - i-0340205e6e8a4007a  (t3.large)    stoyco-prod-woocommerce-new
+
+  2. Unnamed/Orphaned Instances (10+ instances with no Name tag):
+     - i-0c705bcc3b8fa05ac  (m5.xlarge)   COST: $315.84/month
+     - i-04b07cc85e3fd7e93  (m5.xlarge)   COST: $315.84/month
+     - i-0cc98ced683f70019  (m5.xlarge)   COST: $315.84/month
+     - i-04d86d249b1548116  (m5.xlarge)   COST: $315.84/month
+     - i-007a1653f66b5ff67  (t3.large)    COST: $80.59/month
+     - i-04e4ba348e6d62d35  (t3.large)    COST: $80.59/month
+     - i-0a3f912e9ac789bf5  (t3.large)    COST: $80.59/month
+     - i-0604f9c7490a98423  (t3.large)    COST: $80.59/month
+     - i-092b2f06dad937d87  (t3.large)    COST: $80.59/month
+     - i-0852f74678a567c9f  (t3.large)    COST: $80.59/month
+     - i-069415b5e15dcf2a8  (t3.large)    COST: $80.59/month
+     - i-08e468328211aef68  (t3.large)    COST: $80.59/month
+     - i-063011d63a5f80b70  (t3.large)    COST: $80.59/month
+     - i-008a3b16cf87a4361  (t3.large)    COST: $80.59/month
+
+  TOTAL RUNNING INSTANCES: 20 instances
+  ESTIMATED HOURLY COST: $5.01/hour = $3,656.86/month
+
+  RED FLAG: 10 unnamed instances (m5.xlarge and t3.large) represent orphaned
+            or test resources totaling approximately $1,200+/month
+
+STOPPED INSTANCES (4 total):
+  - i-0824f1f89c8fb44f0 (t3.micro)   Stopped: Aug 4, 2026
+  - i-05eaa081328c6378b (t3.large)   Stopped: Aug 4, 2026
+  - i-04ed349b897277036 (t3.micro)   Stopped: Nov 13, 2026
+  - i-0e82683f2df59314e (t3.micro)   Stopped: Nov 17, 2026
+
+  COST: Minimal (stopped instances don't incur compute costs, only EBS volume costs)
+  ACTION: Terminate or delete if not needed to avoid accidental restart
+
+
+B. EBS VOLUMES - UNATTACHED
+-----------
+
+TOTAL UNATTACHED VOLUMES: 15 volumes
+TOTAL CAPACITY: 155 GB (mixed gp2/gp3)
+
+Volume Details:
+  vol-0af9fbb5ea4153cc2    30 GB  gp3   Created: Oct 26, 2026
+  vol-07bc4dd8060066215    5  GB  gp2   Created: Nov 13, 2026
+  vol-0278545876d89e087    10 GB  gp2   Created: Nov 25, 2026
+  vol-000c504219aefecfc    10 GB  gp2   Created: Nov 13, 2026
+  vol-0f378b6884078f835    5  GB  gp2   Created: Nov 13, 2026
+  vol-0c5366185f4501fd8    5  GB  gp2   Created: Nov 27, 2026
+  vol-074a4a4ac2f36f035    5  GB  gp2   Created: Nov 27, 2026
+  vol-0460080d50bca98a1    10 GB  gp2   Created: Nov 26, 2026
+  vol-0b10a3b9bf368d43f    30 GB  gp3   Created: Oct 24, 2026
+  vol-0a0609b46436e4e27    10 GB  gp2   Created: Nov 26, 2026
+  vol-0498e80a8d6830785    5  GB  gp2   Created: Nov 27, 2026
+  vol-0f1e5aec85e82ad3d    10 GB  gp2   Created: Nov 25, 2026
+  vol-0af2e8952c112536d    5  GB  gp2   Created: Nov 27, 2026
+  vol-09072887aadba83f3    10 GB  gp2   Created: Nov 25, 2026
+  vol-0a00980a33ead78cb    10 GB  gp3   Created: Nov 20, 2026
+
+  COST ESTIMATE:
+  - gp2 (110 GB): $5.50/month
+  - gp3 (45 GB): $4.05/month
+  - TOTAL MONTHLY COST: ~$9.55/month (small impact)
+  - But indicates improper cleanup after instance termination
+
+
+C. EBS SNAPSHOTS
+-----------
+
+TOTAL SNAPSHOTS: 7 snapshots
+TOTAL CAPACITY: 220 GB (50 GB + 6×30 GB)
+
+  snap-0f45ab31acae1e4cc    50 GB   Created: Nov 10, 2026 (20 days old)
+  snap-0fa703895cc49852c    30 GB   Created: Oct 26, 2026 (35 days old)
+  snap-0e47933500bbc18c2    30 GB   Created: Oct 26, 2026 (35 days old)
+  snap-037d61c766a8d095a    30 GB   Created: Oct 30, 2026 (31 days old)
+  snap-0675fc932299dcda6    30 GB   Created: Oct 30, 2026 (31 days old)
+  snap-0d91ded1bee48e4a1    30 GB   Created: Oct 24, 2026 (37 days old)
+  snap-0a3dbd34aa9312eb6    30 GB   Created: Oct 16, 2026 (45 days old)
+
+  COST ESTIMATE:
+  - 220 GB stored: ~$11/month (at $0.05/GB-month typical rate)
+  - CONCERN: No apparent retention policy; some snapshots 45+ days old
+
+
+D. RDS DATABASE INSTANCES
+-----------
+
+RUNNING INSTANCES (6 total):
+  - prod-stoyco-2023          (db.serverless) DocumentDB     1 GB  AVAILABLE
+  - prod-stoyco-20232         (db.serverless) DocumentDB     1 GB  AVAILABLE
+  - prod-stoyco-instance-1    (db.serverless) Aurora MySQL   1 GB  AVAILABLE
+  - qa-stoyco-20232           (db.serverless) DocumentDB     1 GB  AVAILABLE
+  - rds-financial-layer-prod  (db.t3.small)   PostgreSQL    20 GB  AVAILABLE
+  - stoyco-ledger-qa-postgres (db.t4g.micro)  PostgreSQL    20 GB  AVAILABLE
+
+STOPPED INSTANCES (3 total):
+  - database-1-instance-1     (db.serverless) Aurora MySQL   STOPPED
+  - stoyco-dev-2023           (db.serverless) DocumentDB     STOPPED
+  - stoyco-dev-instance-1     (db.serverless) Aurora MySQL   STOPPED
+
+  COST ANALYSIS:
+  - Stopped serverless instances: $0 compute cost (excellent)
+  - t3.small + t4g.micro instances continue to incur charges
+
+
+E. NAT GATEWAYS
+-----------
+
+TOTAL NAT GATEWAYS: 6 active
+
+  nat-0fb45ba7cdb7a3ffc      Stoyco-Qa-vpc-us-east-1a           AVAILABLE
+  nat-09ee1a30f7708dff3      Stoyco-Desarrollo-vpc-us-east-1a   AVAILABLE
+  nat-0a51a8da9ec0c398b      Stoyco-Qa-vpc-us-east-1b           AVAILABLE
+  nat-0b818fd97c7cd7a09      Stoyco-Desarrollo-vpc-us-east-1b   AVAILABLE
+  nat-0d30f7f88e9882c8f      Stoyco-Prod-vpc-us-east-1b         AVAILABLE
+  nat-0444cda15daf273f2      Stoyco-Prod-vpc-us-east-1a         AVAILABLE
+
+  COST ESTIMATE (at $0.045/hour each): 6 × $32.40/month = $194.40/month
+
+  CONCERN: 6 NAT gateways for 3 environments (Dev, QA, Prod) is excessive
+           Consider consolidation or evaluate necessity
+
+
+F. LOAD BALANCERS
+-----------
+
+TOTAL ALB/NLB LOAD BALANCERS: 4 active
+
+  Stoyco-Prod-alb-votaestadidad    application   Created: Sep 27, 2024   ACTIVE
+  syyco-prd-worpress               application   Created: Apr 24, 2025   ACTIVE
+  radio-dev-alb                    application   Created: Dec 12, 2025   ACTIVE
+  arrre-woo                        application   Created: Apr 7, 2026    ACTIVE
+
+  COST ESTIMATE (at ~$18/month each): 4 × $18 = $72/month
+  NO MAJOR CONCERN: Load balancers are relatively inexpensive
+
+
+G. ELASTIC IPs
+-----------
+
+NO UNASSOCIATED ELASTIC IPs FOUND
+Status: Good - no orphaned Elastic IPs
+
+
+H. OTHER RESOURCES
+-----------
+
+Security Groups: 98 total
+  - Consider cleanup of unused security groups (minimal cost impact ~$0)
+
+S3 Buckets: Empty
+  - Total Objects: 0
+  - Total Size: 0
+  - Status: Good
+
+
+================================================================================
+6. RESOURCE UTILIZATION ANALYSIS
+================================================================================
+
+A. EC2 CPU UTILIZATION
+-----------
+
+Large Instance (m5a.8xlarge - Stoyco-online-radio):
+  - Average CPU: 34% across 7 days
+  - Hourly Cost: $1.738
+  - Monthly Cost: $1,269.84 at 34% utilization
+
+  CONCERN: This large instance is underutilized at 34% CPU
+           Could potentially be right-sized to smaller instance type
+           Savings potential: 50% reduction could save $500-600/month
+
+
+B. NETWORK ACTIVITY
+-----------
+
+t2.micro instances (Low activity expected):
+  - Network metrics inconclusive from available data
+  - These are baseline instances used for access/admin roles
+
+
+================================================================================
+7. TOP OPTIMIZATION RECOMMENDATIONS
+================================================================================
+
+PRIORITY 1: IMMEDIATE ACTION (Potential savings: $1,500+/month)
+==============================================================
+
+1. IDENTIFY & TERMINATE ORPHANED UNNAMED INSTANCES
+   Current State: 10+ m5.xlarge and t3.large instances without Name tags
+   Issues: Unable to determine purpose, likely test/forgotten resources
+   Action:
+     - Contact team to identify purpose of unnamed instances
+     - Terminate any test/unnecessary instances
+     - Expected Savings: $600-1,200/month
+
+2. RIGHT-SIZE OR CONSOLIDATE m5a.8xlarge INSTANCE
+   Current State: Running at 34% CPU utilization
+   Cost Impact: $1.738/hour = $1,269.84/month
+   Action:
+     - Evaluate if 34% utilization justifies large instance
+     - Consider downgrading to m5a.4xlarge or m5a.2xlarge
+     - Expected Savings: $400-600/month if downsized
+
+
+PRIORITY 2: IMMEDIATE ACTION (Potential savings: $200+/month)
+==============================================================
+
+3. DELETE UNATTACHED EBS VOLUMES
+   Current State: 15 unattached volumes (155 GB)
+   Monthly Cost: ~$9.55
+   Action:
+     - Verify no volumes are needed
+     - Delete unattached volumes
+     - Expected Savings: $9.55/month (symbolic, but indicates cleanup gaps)
+
+4. REVIEW & DELETE OLD SNAPSHOTS
+   Current State: 7 snapshots (220 GB), some 45+ days old
+   Monthly Cost: ~$11/month
+   Action:
+     - Establish snapshot retention policy (e.g., keep 30 days)
+     - Delete snapshots older than retention period
+     - Expected Savings: $3-5/month
+     - Important for governance/compliance
+
+
+PRIORITY 3: MID-TERM OPTIMIZATION (Potential savings: $200-300/month)
+=====================================================================
+
+5. CONSOLIDATE/OPTIMIZE NAT GATEWAYS
+   Current State: 6 NAT gateways across 3 environments
+   Monthly Cost: ~$194.40
+   Action:
+     - Evaluate if all 6 NAT gateways are necessary
+     - Consider reducing to 2 (HA pair for prod) or 4 (HA for each env)
+     - Expected Savings: $65-97/month
+
+6. TERMINATE STOPPED INSTANCES
+   Current State: 4 stopped EC2 instances (Aug-Nov 2026)
+   Monthly Cost: Minimal compute (storage costs only)
+   Action:
+     - Review if instances will ever be restarted
+     - Terminate and delete if not needed
+     - Expected Savings: Minimal but cleanup benefit high
+
+
+PRIORITY 4: STRATEGIC OPTIMIZATION (Potential savings: $200-400/month)
+=======================================================================
+
+7. CONSOLIDATE DOCUMENTDB/RDS RESOURCES
+   Current State: 3 DocumentDB instances + 2 PostgreSQL instances running
+   Monthly Cost: DocumentDB+RDS = ~$264.23/month combined
+   Action:
+     - Evaluate consolidation opportunities
+     - Consider using Aurora Serverless for dev/qa workloads
+     - Expected Savings: $50-100/month
+
+8. REVIEW QUICKSIGHT USAGE
+   Current State: $133.97 (6.6% of total costs)
+   Action:
+     - Verify QuickSight is actively used
+     - Review capacity editions vs usage
+     - Expected Savings: $30-50/month if usage is light
+
+9. REVIEW DETECTIVE & SECURITY SERVICE UTILIZATION
+   Current Detective: $107.65/month
+   Current GuardDuty: $52.60/month
+   Action:
+     - Verify these services are being actively utilized/monitored
+     - Evaluate if all security services needed
+     - Expected Savings: $20-30/month if consolidating
+
+
+================================================================================
+8. QUICK WINS (Implement in Next 24-48 Hours)
+================================================================================
+
+1. TERMINATE STOPPED EC2 INSTANCES (5 mins)
+   Action: Delete i-0824f1f89c8fb44f0, i-05eaa081328c6378b, etc.
+   Savings: ~$0/month but reduces clutter
+
+2. DELETE UNATTACHED EBS VOLUMES (10 mins)
+   Action: Delete all 15 unattached volumes
+   Savings: ~$9.55/month
+
+3. TAG UNNAMED INSTANCES (30 mins)
+   Action: Add Name tags to all 10 unnamed instances
+   Benefit: Identify purpose, easier management
+
+4. CREATE SNAPSHOT RETENTION POLICY (15 mins)
+   Action: Document policy - keep 30-day snapshots, delete older ones
+
+5. VERIFY DOCDB/QUICKSIGHT USAGE (1 hour)
+   Action: Check if DocumentDB and QuickSight are actively used
+   Savings Potential: $200+/month
+
+
+================================================================================
+9. COST ANOMALY ROOT CAUSE ANALYSIS
+================================================================================
+
+NOV 20 SPIKE ($320.26 - 10% above normal):
+Potential Causes:
+  1. Temporary instance launch or test workload
+  2. Increased data transfer/bandwidth usage
+  3. Failed cleanup after testing
+  4. Additional DocumentDB or RDS provisioning
+
+Expected to repeat unless:
+  - Root cause is identified
+  - Automated cleanup is implemented
+  - Instance termination/resource cleanup is tracked
+
+
+================================================================================
+10. MONTHLY COST BREAKDOWN PROJECTION
+================================================================================
+
+Based on current 7-day analysis extrapolated to 30-day month:
+
+Category                           Daily Avg    Monthly Projected
+--------                           ---------    ------------------
+EC2 Compute & Other               $91.00       $2,730 (25.8%)
+DocumentDB                        $25.69       $771 (8.8%)
+QuickSight                        $19.14       $574 (6.6%)
+S3 Storage                        $17.20       $516 (5.9%)
+Detective                         $15.38       $461 (5.3%)
+RDS                               $12.05       $361 (4.1%)
+WAF                               $11.36       $341 (3.9%)
+CloudWatch                        $10.97       $329 (3.8%)
+CloudTrail                        $10.65       $319 (3.7%)
+VPC & Networking                  $7.83        $235 (2.7%)
+AWS Config                        $7.82        $235 (2.7%)
+GuardDuty                         $7.51        $225 (2.6%)
+EKS                               $7.20        $216 (2.5%)
+ElastiCache                       $6.00        $180 (2.1%)
+Security Hub                      $5.98        $179 (2.1%)
+ELB                               $5.77        $173 (2.0%)
+All Others                        $110.88      $3,326 (38.3%)
+--------                          ---------    ------------------
+TOTAL                             $291.24      $9,470 (100%)
+
+
+================================================================================
+11. RECOMMENDED COST OPTIMIZATION ROADMAP
+================================================================================
+
+WEEK 1 (Immediate):
+  □ Delete orphaned stopped instances
+  □ Delete unattached EBS volumes
+  □ Tag unnamed instances
+  □ Establish snapshot retention policy
+  Potential Savings: $20-30/month
+
+WEEK 2:
+  □ Investigate unnamed instances - terminate if orphaned
+  □ Right-size m5a.8xlarge or validate utilization
+  □ Review QuickSight active usage
+  Potential Savings: $500-800/month
+
+WEEK 3-4:
+  □ NAT gateway consolidation evaluation
+  □ DocumentDB consolidation assessment
+  □ Cost monitoring setup with alerts
+  □ Implement AWS Budgets for cost controls
+  Potential Savings: $100-200/month
+
+ONGOING:
+  □ Monthly cost reviews
+  □ Automated resource tagging
+  □ Automated cleanup of unused resources
+  □ CPU utilization monitoring
+
+
+================================================================================
+12. TOTAL OPTIMIZATION POTENTIAL
+================================================================================
+
+Conservative Estimate (Quick Wins Only):      $550-800/month (5.8-8.4%)
+Moderate Estimate (Prioritized Actions):      $900-1,300/month (9.5-13.7%)
+Aggressive Estimate (Full Recommendations):   $1,200-1,500/month (12.6-15.8%)
+
+Based on conservative estimates alone, yearly savings potential: $6,600-9,600
+
+RECOMMENDATION:
+Focus on Priority 1 items (unnamed instances and right-sizing) which have
+highest impact potential ($900+/month) with relatively straightforward
+implementation.
+
+
+================================================================================
+ANALYSIS METHODOLOGY
+================================================================================
+
+This analysis was generated using manual AWS CLI commands without automated
+tooling. Data sources:
+
+1. Cost Explorer API (aws ce get-cost-and-usage)
+   - 7-day cost breakdown by service and region
+   - Daily trend analysis
+
+2. EC2 API (aws ec2 describe-instances)
+   - Running, stopped instances
+   - Instance types and launch times
+
+3. EBS API (aws ec2 describe-volumes, describe-snapshots)
+   - Unattached volumes
+   - Snapshot inventory
+
+4. RDS API (aws rds describe-db-instances)
+   - Database instance inventory
+   - Instance status and types
+
+5. NAT Gateway API (aws ec2 describe-nat-gateways)
+   - NAT gateway inventory
+
+6. Load Balancer API (aws elbv2 describe-load-balancers)
+   - ALB/NLB inventory
+
+7. CloudWatch API (aws cloudwatch get-metric-statistics)
+   - CPU utilization metrics
+
+Report Generated: 2026-11-30
+Analysis Period: 2026-11-16 to 2026-11-30
+Account ID: 960624215608
+
+
+================================================================================
+END OF REPORT
+================================================================================

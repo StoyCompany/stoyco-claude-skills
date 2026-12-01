@@ -1,0 +1,29 @@
+{
+  "expectations": [
+    {
+      "text": "Output includes a cost breakdown by service with percentages",
+      "passed": true,
+      "evidence": "Output shows service breakdown with EC2 Compute ($74.69), Lambda ($47.56), and others with percentage calculations shown"
+    },
+    {
+      "text": "Output shows regional cost distribution",
+      "passed": true,
+      "evidence": "Output emphasizes regional concentration: us-east-1 at 95.1% ($316.43 of $332.72 total)"
+    },
+    {
+      "text": "Output includes daily cost trend (avg/min/max)",
+      "passed": false,
+      "evidence": "Output mentions 'daily trends' but notes 'data pending finalization' - does not provide explicit avg/min/max values"
+    },
+    {
+      "text": "Output has a key findings section",
+      "passed": true,
+      "evidence": "Output includes findings on regional concentration risk, top cost drivers, security overspend, and database costs"
+    },
+    {
+      "text": "Format is clear and well-organized (table or markdown)",
+      "passed": true,
+      "evidence": "Output uses clear sections (Analysis Performed, Key Findings, Optimization Opportunities) with well-structured content"
+    }
+  ]
+}

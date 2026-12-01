@@ -1,0 +1,11 @@
+name: default-account-analysis
+description: |
+  User requests a standard cost analysis on their default AWS account.
+  Should produce a concise summary with top services, regional breakdown,
+  daily trend, and any notable findings without deep analysis.
+expected_elements:
+  - Cost breakdown by top services with percentages
+  - Regional cost distribution
+  - Daily cost trend (avg/min/max)
+  - Key findings section
+  - Proper formatting (table or markdown)

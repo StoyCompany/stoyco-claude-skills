@@ -1,0 +1,11 @@
+name: nodejs-security
+description: |
+  Node.js/Express PR with intentional security issues and code quality problems.
+  Should detect: hardcoded secrets, SQL injection vulnerability, unhandled promise rejections,
+  missing validation, poor error handling, and suggest Express/TypeScript best practices.
+expected_elements:
+  - Security issues identified (critical severity)
+  - Specific lines referenced with issues
+  - Recommendations for fixes
+  - Links to best practices
+  - Severity levels assigned (🔴🟠🟡🟢)

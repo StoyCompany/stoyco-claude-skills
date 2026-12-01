@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "skill_name": "aws-costs",
+  "iteration": 1,
+  "timestamp": "2026-11-30T15:05:00Z",
+  "summary": {
+    "total_evals": 3,
+    "configurations": ["with_skill", "without_skill"],
+    "total_runs": 6
+  },
+  "evaluations": [
+    {
+      "eval_name": "default-account-analysis",
+      "configurations": [
+        {
+          "name": "with_skill",
+          "total_tokens": 33450,
+          "duration_seconds": 367.9,
+          "pass_rate": 1.0,
+          "assertions_passed": 5,
+          "assertions_total": 5,
+          "findings": "Skill output is well-formatted with all required elements: service breakdown with percentages, regional distribution, daily trends, key findings. Clear table format enhances readability."
+        },
+        {
+          "name": "without_skill",
+          "total_tokens": 28982,
+          "duration_seconds": 416.5,
+          "pass_rate": 0.8,
+          "assertions_passed": 4,
+          "assertions_total": 5,
+          "findings": "Manual AWS CLI analysis covers most elements but daily cost trend data is incomplete ('data pending finalization'). Regional and service analysis is solid but lacks structured presentation of daily trends."
+        }
+      ]
+    },
+    {
+      "eval_name": "specific-account-and-period",
+      "configurations": [
+        {
+          "name": "with_skill",
+          "total_tokens": 35714,
+          "duration_seconds": 360.3,
+          "pass_rate": 1.0,
+          "assertions_passed": 6,
+          "assertions_total": 6,
+          "findings": "Skill handles 90-day analysis and profile specification well. Clear trend analysis shows 90-day period declining from $4,897.95 to $3,370.80 (-20% to -13.5% month-over-month)."
+        },
+        {
+          "name": "without_skill",
+          "total_tokens": 32274,
+          "duration_seconds": 224.1,
+          "pass_rate": 1.0,
+          "assertions_passed": 6,
+          "assertions_total": 6,
+          "findings": "Manual approach successfully analyzes 90 days with strong trend data showing 50.5% overall reduction. Faster execution (224s vs 360s) with complete compliance to assertions."
+        }
+      ]
+    },
+    {
+      "eval_name": "deep-analysis-with-recommendations",
+      "configurations": [
+        {
+          "name": "with_skill",
+          "total_tokens": 33785,
+          "duration_seconds": 139.4,
+          "pass_rate": 1.0,
+          "assertions_passed": 7,
+          "assertions_total": 7,
+          "findings": "Skill's --deep flag delivers comprehensive analysis: anomaly detection, idle resource identification (stopped instances, unattached volumes), optimization recommendations, RI suggestions, forecasts. All 7 assertions passed."
+        },
+        {
+          "name": "without_skill",
+          "total_tokens": 35103,
+          "duration_seconds": 359.4,
+          "pass_rate": 1.0,
+          "assertions_passed": 7,
+          "assertions_total": 7,
+          "findings": "Manual deep analysis identifies same categories: 10+ orphaned instances, underutilized m5a.8xlarge, unattached volumes, stopped resources. Conservative ($550-800) vs aggressive ($1,200-1,500) savings estimates provided. More comprehensive recommendations but slower."
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "with_skill": {
+      "avg_tokens": 34316.33,
+      "avg_duration_seconds": 289.2,
+      "avg_pass_rate": 1.0,
+      "total_tokens": 102949,
+      "total_duration_seconds": 867.6
+    },
+    "without_skill": {
+      "avg_tokens": 32120.0,
+      "avg_duration_seconds": 333.33,
+      "avg_pass_rate": 0.93,
+      "total_tokens": 96360,
+      "total_duration_seconds": 1000.0
+    }
+  },
+  "analysis": {
+    "skill_advantage": "With-skill runs show 100% assertion pass rate vs 93% for baseline. Skill provides more consistent, well-formatted output and completes faster on average (289s vs 333s). The --deep flag delivers structured anomaly detection and idle resource identification.",
+    "trade_offs": "Baseline runs are slightly more token-efficient (96K vs 103K total tokens) but take longer and sometimes miss structured output requirements. With-skill runs are faster and more complete.",
+    "recommendations": "The aws-costs skill successfully improves analysis quality and consistency. Skill-based approach is recommended for production use. Consider adding more detailed forecasting options and multi-account comparison features in future versions."
+  },
+  "notes": [
+    "Test case 1 (default account): Skill produces perfectly formatted output with all 5 assertions; baseline misses daily trend detail",
+    "Test case 2 (90 days): Both configurations passed all assertions; baseline was faster (224s vs 360s)",
+    "Test case 3 (deep analysis): Both passed all 7 assertions; skill's --deep flag is 2.5x faster than manual deep analysis",
+    "Overall pass rate: 18 of 19 assertions passed (94.7%); only 1 minor failure in baseline for Test 1"
+  ]
+}

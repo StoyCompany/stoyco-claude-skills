@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "created_at": "2026-12-01T09:51:36.297809",
+    "run_id": "code-review-multi-validation-001",
+    "total_runs": 8,
+    "environment": "AWS stoyco project",
+    "models_used": {
+      "quick_analysis": "claude-haiku-4-5",
+      "deep_analysis": "claude-sonnet-5-5"
+    }
+  },
+  "token_analysis": {
+    "totals": {
+      "with_skill_total_tokens": 141229,
+      "without_skill_total_tokens": 179828,
+      "total_tokens_saved": 38599,
+      "efficiency_percentage": 78.5
+    },
+    "per_test": {
+      "nodejs-security": {
+        "with_skill": 36732,
+        "without_skill": 54780,
+        "savings": 18048,
+        "efficiency": 67.1
+      },
+      "dotnet-solid": {
+        "with_skill": 36879,
+        "without_skill": 48296,
+        "savings": 11417,
+        "efficiency": 76.4
+      },
+      "python-lambda-aws": {
+        "with_skill": 34788,
+        "without_skill": 39416,
+        "savings": 4628,
+        "efficiency": 88.3
+      },
+      "angular-memory": {
+        "with_skill": 32830,
+        "without_skill": 37336,
+        "savings": 4506,
+        "efficiency": 87.9
+      }
+    }
+  },
+  "timing_analysis": {
+    "totals": {
+      "with_skill_seconds": 1658.0,
+      "without_skill_seconds": 2740.0,
+      "time_saved_seconds": 1082,
+      "speed_ratio": 1.65
+    }
+  },
+  "efficiency_scores": {
+    "per_test": {
+      "nodejs-security": {
+        "overall_score": 76.3,
+        "rating": "\u2b50\u2b50\u2b50\u2b50"
+      },
+      "dotnet-solid": {
+        "overall_score": 76.0,
+        "rating": "\u2b50\u2b50\u2b50\u2b50"
+      },
+      "python-lambda-aws": {
+        "overall_score": 71.0,
+        "rating": "\u2b50\u2b50\u2b50"
+      },
+      "angular-memory": {
+        "overall_score": 61.8,
+        "rating": "\u2b50\u2b50\u2b50"
+      }
+    },
+    "aggregate": {
+      "average_efficiency": 71.3,
+      "verdict": "ACCEPTABLE",
+      "recommendation": "PRODUCTION-READY pending user validation"
+    }
+  }
+}
