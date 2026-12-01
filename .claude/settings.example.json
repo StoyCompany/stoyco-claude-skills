@@ -1,0 +1,24 @@
+{
+  "awsAuthRefresh": "aws sso login --profile YOUR_PROFILE",
+  "env": {
+    "AWS_PROFILE": "YOUR_PROFILE",
+    "AWS_REGION": "YOUR_REGION"
+  },
+  "permissions": {
+    "allow": [
+      "Read",
+      "Bash",
+      "Edit",
+      "Write"
+    ],
+    "deny": [
+      "Bash(aws * delete*)",
+      "Bash(aws * create*)",
+      "Bash(aws * update*)",
+      "Bash(git push*)"
+    ],
+    "additionalDirectories": [
+      "/your/project/path"
+    ]
+  }
+}

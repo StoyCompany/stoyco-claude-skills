@@ -65,3 +65,7 @@ eval-results/**/outputs/
 eval-results/**/eval_metadata.json
 eval-results/**/timing.json
 eval-results/**/grading.json
+
+# Claude Code local settings (per developer)
+.claude/settings.json
+.claude/settings.local.json
