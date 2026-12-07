@@ -69,3 +69,7 @@ eval-results/**/grading.json
 # Claude Code local settings (per developer)
 .claude/settings.json
 .claude/settings.local.json
+
+# Local: rutas e índice de proyectos de cada desarrollador
+CLAUDE.local.md
+PROYECTOS.md
